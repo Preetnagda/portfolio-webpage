@@ -34,7 +34,6 @@ export interface Project {
 }
 
 export interface ExperienceEntry {
-  hash: string;
   dates: string;
   title: string;
   company: string;

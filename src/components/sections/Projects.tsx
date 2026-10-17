@@ -6,7 +6,7 @@ export default function Projects() {
   return (
     <section id="projects" className="band">
       <div className="band-inner">
-        <SectionHeader cmd="ls -la projects/" label="selected work" />
+        <SectionHeader label="projects" />
         <div className="projects-grid">
           {projects.map((project) => (
             <div key={project.name} className="proj-card">

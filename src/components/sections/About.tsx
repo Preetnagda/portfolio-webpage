@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section id="about" className="band band-raised">
       <div className="band-inner">
-        <SectionHeader cmd="whoami" label="about" />
+        <SectionHeader label="about" />
         <div className="two-col">
           <p className="about-para">{about}</p>
           <div className="facts-card">

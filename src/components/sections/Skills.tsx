@@ -6,7 +6,7 @@ export default function Skills() {
   return (
     <section id="skills" className="band">
       <div className="band-inner">
-        <SectionHeader cmd="cat skills.json" label="stack" />
+        <SectionHeader label="skills" />
         <div className="skills-grid">
           {skills.map((group) => (
             <div key={group.label} className={group.wide ? "skill-card wide" : "skill-card"}>
