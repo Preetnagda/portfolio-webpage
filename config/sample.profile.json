@@ -34,6 +34,7 @@
       "name": "Project Name",
       "description": "One or two sentences describing what the project does, the problem it solves and anything technically notable about it.",
       "tags": ["React", "TypeScript"],
+      "caseStudy": "project-name",
       "links": [
         { "label": "code", "href": "https://github.com/your-username/your-repo" },
         { "label": "live", "href": "https://example.com" }

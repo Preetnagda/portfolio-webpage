@@ -1,17 +1,30 @@
+import { Link } from "react-router";
 import SectionHeader from "../SectionHeader";
+import { caseStudyPath } from "../../lib/case-studies";
 import { useProfileData } from "../../context/profile-context";
 
 export default function Projects() {
   const { projects } = useProfileData();
   return (
-    <section id="projects" className="band">
+    <section id="projects" className="band band-raised">
       <div className="band-inner">
         <SectionHeader label="projects" />
         <div className="projects-grid">
-          {projects.map((project) => (
-            <div key={project.name} className="proj-card">
+          {projects.filter((project) => !project.hidden).map((project) => (
+            <div
+              key={project.name}
+              className={project.caseStudy ? "proj-card proj-card-linked" : "proj-card"}
+            >
               <div className="proj-head">
-                <span className="proj-name">{project.name}</span>
+                {project.caseStudy ? (
+                  // Stretched link: its ::after covers the card, so the whole
+                  // card opens the case study while other links stay clickable.
+                  <Link to={caseStudyPath(project.caseStudy)} className="proj-name proj-card-link">
+                    {project.name}
+                  </Link>
+                ) : (
+                  <span className="proj-name">{project.name}</span>
+                )}
               </div>
               <p className="proj-desc">{project.description}</p>
               <div className="proj-tags">
@@ -21,8 +34,13 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
-              {project.links.length > 0 && (
+              {(project.caseStudy || project.links.length > 0) && (
                 <div className="proj-links">
+                  {project.caseStudy && (
+                    <span className="proj-cta" aria-hidden="true">
+                      → case study
+                    </span>
+                  )}
                   {project.links.map((link) => (
                     <a
                       key={link.href}

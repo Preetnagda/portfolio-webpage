@@ -1,0 +1,480 @@
+/* Case study pages (src/case-studies/*). Blocks live in blocks.tsx. Reuses tokens and nav/band/footer styles from index.css. */
+
+.cs-hero {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 80px 28px 72px;
+}
+
+.cs-title {
+    margin: 0;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    line-height: 1.05;
+}
+
+.cs-lede {
+    font-family: var(--sans);
+    font-size: clamp(17px, 2.1vw, 20px);
+    color: var(--fg-soft);
+    max-width: 640px;
+    line-height: 1.6;
+    margin: 20px 0 0;
+}
+
+.cs-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+}
+
+.cs-links {
+    display: flex;
+    gap: 22px;
+    font-size: 13.5px;
+    margin-top: 24px;
+}
+
+.cs-main code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--yellow);
+    overflow-wrap: anywhere;
+}
+
+/* demo video */
+.cs-demo {
+    margin: 48px 0 0;
+}
+
+.cs-demo-frame {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1b1b1b;
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+.cs-demo-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1b1b1b;
+}
+
+.cs-caption-mono {
+    font-size: 12px;
+    color: var(--fg-mut);
+    margin-top: 10px;
+}
+
+/* shared text */
+.cs-h2 {
+    margin: 0 0 8px;
+    font-family: var(--sans);
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    color: var(--fg);
+    line-height: 1.25;
+}
+
+.cs-p {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--fg-soft);
+    margin: 0 0 14px;
+    line-height: 1.7;
+}
+
+.cs-p-strong {
+    font-size: 16px;
+    color: var(--fg-body);
+    margin: 0;
+    line-height: 1.75;
+}
+
+.cs-intro {
+    margin-bottom: 32px;
+}
+
+.cs-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 48px;
+    align-items: start;
+}
+
+.cs-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--fg-chip);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.cs-list li + li {
+    margin-top: 8px;
+}
+
+.cs-figure {
+    margin: 0;
+}
+
+.cs-caption {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--fg-soft);
+    margin-top: 12px;
+}
+
+/* architecture diagram */
+.cs-arch {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+    padding: 24px;
+}
+
+.cs-arch-row {
+    display: flex;
+    align-items: center;
+    min-width: 760px;
+}
+
+.cs-node {
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    background: var(--bg);
+    padding: 16px;
+    text-align: center;
+}
+
+.cs-node-renderer {
+    flex: 0 0 150px;
+}
+
+.cs-node-preload {
+    flex: 0 0 140px;
+}
+
+.cs-node-main {
+    flex: 0 0 180px;
+    border: 1.5px solid var(--ac);
+}
+
+.cs-node-title {
+    color: var(--fg);
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.cs-node-main .cs-node-title {
+    color: var(--ac);
+    margin-bottom: 10px;
+}
+
+.cs-node-body {
+    color: var(--fg-soft);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.cs-node-main .cs-node-body {
+    color: var(--fg-chip);
+    line-height: 1.9;
+}
+
+.cs-edge {
+    flex: 0 0 64px;
+    text-align: center;
+    color: var(--fg-mut);
+    font-size: 11px;
+}
+
+.cs-edge-short {
+    flex-basis: 40px;
+}
+
+.cs-edge-arrow {
+    color: var(--fg-soft);
+    font-size: 16px;
+}
+
+.cs-targets {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cs-target {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-target-label {
+    flex: 0 0 46px;
+    color: var(--fg-mut);
+    font-size: 11px;
+    text-align: right;
+}
+
+.cs-target-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--fg);
+    font-size: 12.5px;
+    background: var(--bg);
+}
+
+/* oauth steps */
+.cs-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.cs-step {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    padding: 16px;
+}
+
+.cs-step-num {
+    color: var(--yellow);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.cs-step-title {
+    color: var(--fg);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.cs-step-body {
+    font-family: var(--sans);
+    color: var(--fg-soft);
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.cs-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cs-note {
+    border-left: 2px solid var(--ac2);
+    padding: 4px 0 4px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.6;
+}
+
+.cs-note-q {
+    color: var(--ac2);
+    font-family: var(--mono);
+    font-size: 12.5px;
+}
+
+/* storage table */
+.cs-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+}
+
+.cs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 560px;
+}
+
+.cs-table thead tr {
+    background: var(--panel2);
+}
+
+.cs-table th {
+    text-align: left;
+    padding: 11px 16px;
+    color: var(--fg-mut);
+    font-weight: 400;
+    font-size: 12px;
+}
+
+.cs-table td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+}
+
+/* debugging before/after */
+.cs-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.cs-panel {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    padding: 22px 24px;
+}
+
+.cs-panel-title {
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+/* text tones shared by tables and panels */
+.cs-tone-default {
+    color: var(--fg);
+}
+
+.cs-tone-muted {
+    color: var(--fg-soft);
+}
+
+.cs-tone-good {
+    color: var(--ac);
+}
+
+.cs-tone-warn {
+    color: var(--yellow);
+}
+
+.cs-tone-bad {
+    color: var(--red);
+}
+
+.cs-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    margin-bottom: 16px;
+}
+
+.cs-flow-step {
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: var(--fg-chip);
+}
+
+.cs-flow-bad {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.cs-flow-good {
+    border-color: var(--ac);
+    color: var(--ac);
+}
+
+.cs-flow-item {
+    display: contents;
+}
+
+.cs-flow-arrow {
+    color: var(--fg-mut);
+}
+
+.cs-panel-body {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    color: var(--fg-soft);
+    margin: 0;
+    line-height: 1.65;
+}
+
+.cs-also {
+    margin-top: 20px;
+}
+
+.cs-footer-links {
+    display: flex;
+    gap: 22px;
+    font-size: 13.5px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.route-loading {
+    min-height: 100vh;
+}
+
+/* SVG diagrams inside <Figure> */
+.cs-svg {
+    display: block;
+    width: 100%;
+    min-width: 700px;
+    height: auto;
+}
+
+.cs-svg text {
+    text-anchor: middle;
+    font-family: var(--mono);
+}
+
+.cs-svg-box {
+    fill: var(--bg);
+    stroke: var(--border2);
+}
+
+.cs-svg-box-main {
+    fill: none;
+    stroke: var(--ac);
+}
+
+.cs-svg-title {
+    fill: var(--fg);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cs-svg-title-main {
+    fill: var(--ac);
+}
+
+.cs-svg-sub {
+    fill: var(--fg-soft);
+    font-size: 12px;
+}
+
+.cs-svg-edges path {
+    fill: none;
+    stroke: var(--fg-soft);
+    stroke-width: 1.3;
+}
+
+.cs-svg-arrowhead {
+    fill: var(--fg-soft);
+}

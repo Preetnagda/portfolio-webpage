@@ -31,6 +31,10 @@ export interface Project {
   description: string;
   tags: string[];
   links: ProjectLink[];
+  /** Slug of a case study in src/case-studies/<slug>.tsx (page at /projects/<slug>); makes the whole card link to it. */
+  caseStudy?: string;
+  /** Keep the project in config but leave it off the site. */
+  hidden?: boolean;
 }
 
 export interface ExperienceEntry {

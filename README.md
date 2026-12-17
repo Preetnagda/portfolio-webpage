@@ -17,6 +17,15 @@ npm run preview  # serve the production build locally
 
 All profile-related data lives in [`config/`](config/) in the codebase — currently `profile.json`, with images to follow. `config/sample.profile.json` is a placeholder template documenting the schema: copy it over `profile.json` and fill in your own details to reuse this site. `profile.json` is imported statically (type-checked against `src/types/profile.ts` at build time). Other assets placed in `config/` (e.g. images) are referenced via `configUrl('images/…')` from `src/lib/config.ts`; the Vite plugin in `vite.config.ts` serves the folder at `/config` in dev and copies it into `dist/config` on build.
 
+## Case studies
+
+Each project can have a case study page at `/projects/<slug>`:
+
+1. Create `src/case-studies/<slug>.tsx` exporting a `CaseStudy` (see `src/types/case-study.ts`): hero meta pills, lede, optional media and sections. Build sections from the blocks in `src/components/case-study/blocks.tsx` (`DemoVideo`, `Steps`, `DataTable`, `FlowPanels`, `Callouts`, …). Put media in `src/assets/case-studies/<slug>/` and import it so it gets a hashed, long-cached filename.
+2. Set `"caseStudy": "<slug>"` on the project in `config/profile.json`. The page takes the project's name and links from there, and the project card becomes a link to the case study.
+
+Case study files are discovered automatically and loaded only when their page is visited.
+
 ## Structure
 
 ```
@@ -25,6 +34,8 @@ src/types/profile.ts        # TypeScript types for the config schema
 src/components/SiteNav.tsx  # sticky navigation with scroll-spy highlighting
 src/components/sections/    # hero, about, skills, projects, experience, contact
 src/components/Footer.tsx   # ❯ exit 0
+src/case-studies/           # one file per case study page (/projects/<slug>)
+src/components/case-study/  # case study building blocks + styles
 infra/                      # Terraform: private S3 bucket + CloudFront (OAC)
 scripts/deploy.sh           # build, sync to S3 with cache headers, invalidate
 ```

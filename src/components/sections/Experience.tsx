@@ -4,7 +4,7 @@ import { useProfileData } from "../../context/profile-context";
 export default function Experience() {
   const { experience } = useProfileData();
   return (
-    <section id="experience" className="band band-raised">
+    <section id="experience" className="band">
       <div className="band-inner">
         <SectionHeader label="experience" />
         <div className="exp-list">

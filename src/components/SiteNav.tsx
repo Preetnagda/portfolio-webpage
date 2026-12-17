@@ -4,11 +4,11 @@ import { useActiveSection } from "../hooks/useActiveSection";
 const NAV_LINKS = [
   { href: "#about", label: "./about" },
   { href: "#skills", label: "./skills" },
-  { href: "#experience", label: "./experience" },
-  { href: "#projects", label: "./projects" }
+  { href: "#projects", label: "./projects" },
+  { href: "#experience", label: "./experience" }
 ];
 
-const SECTION_IDS = ["about", "skills", "projects", "experience", "contact"];
+const SECTION_IDS = ["about", "skills", "projects", "experience"];
 
 export default function SiteNav() {
   const { identity } = useProfileData();
