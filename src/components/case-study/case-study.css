@@ -478,3 +478,24 @@
 .cs-svg-arrowhead {
     fill: var(--fg-soft);
 }
+
+.cs-svg-note {
+    fill: var(--yellow);
+    font-size: 12px;
+}
+
+.cs-list strong {
+    color: var(--fg);
+    font-weight: 600;
+}
+
+/* gap between stacked blocks, e.g. a table under a diagram */
+.cs-spaced {
+    margin-top: 22px;
+}
+
+.cs-demo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

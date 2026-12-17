@@ -28,8 +28,8 @@ const mcpLab: CaseStudy = {
   ],
   lede: (
     <>
-      MCP Lab is a desktop app for registering Model Context Protocol (MCP) servers, signing in to them, and listing
-      the tools each one exposes. I built it to inspect servers before using them with an AI client.
+      MCP Lab is a desktop app for registering Model Context Protocol (MCP) servers, signing in to them, and listing the
+      tools each one exposes. I built it to inspect servers before using them with an AI client.
     </>
   ),
   media: (
@@ -94,8 +94,8 @@ const mcpLab: CaseStudy = {
       title: "OAuth in a desktop app",
       intro: (
         <>
-          The MCP SDK implements the protocol. The app provides the sign-in window, handles the callback, and stores
-          the credentials.
+          The MCP SDK implements the protocol. The app provides the sign-in window, handles the callback, and stores the
+          credentials.
         </>
       ),
       content: (
@@ -171,8 +171,8 @@ const mcpLab: CaseStudy = {
       title: "Handling expired client registrations",
       intro: (
         <>
-          Cloudflare expires dynamically registered clients after 90 days by default. After that, signing in failed
-          with “Invalid client_id”.
+          Cloudflare expires dynamically registered clients after 90 days by default. After that, signing in failed with
+          “Invalid client_id”.
         </>
       ),
       content: (

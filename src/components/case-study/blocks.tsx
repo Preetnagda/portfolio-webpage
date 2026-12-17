@@ -1,5 +1,5 @@
 // Building blocks for case study pages (src/case-studies/*.tsx).
-import { useEffect, useRef, type ReactNode } from "react";
+import { isValidElement, useEffect, useRef, type ReactNode } from "react";
 
 /** Silent looping screen recording; stays paused on its poster under Reduce Motion. */
 export function DemoVideo({
@@ -138,52 +138,92 @@ export function Callouts({ items }: { items: { question: string; answer: ReactNo
 export type Tone = "default" | "muted" | "good" | "warn" | "bad";
 
 export interface TableCell {
-  text: string;
+  text: ReactNode;
   tone?: Tone;
 }
 
+function isTableCell(cell: ReactNode | TableCell): cell is TableCell {
+  return typeof cell === "object" && cell !== null && !isValidElement(cell) && "text" in cell;
+}
+
 /** Scrollable data table; the first column is emphasised. */
-export function DataTable({ columns, rows }: { columns: string[]; rows: (string | TableCell)[][] }) {
+export function DataTable({
+  columns,
+  rows,
+  caption,
+}: {
+  columns: string[];
+  rows: (ReactNode | TableCell)[][];
+  /** Comment line under the table, e.g. "a selection of the tools". */
+  caption?: string;
+}) {
   return (
-    <div className="cs-table-wrap">
-      <table className="cs-table">
-        <thead>
-          <tr>
-            {columns.map((col) => (
-              <th key={col} scope="col">
-                {col}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, r) => (
-            <tr key={r}>
-              {row.map((cell, c) => {
-                const { text, tone } = typeof cell === "string" ? { text: cell, tone: undefined } : cell;
-                const resolved = tone ?? (c === 0 ? "default" : "muted");
-                return (
-                  <td key={c} className={`cs-tone-${resolved}`}>
-                    {text}
-                  </td>
-                );
-              })}
+    <>
+      <div className="cs-table-wrap">
+        <table className="cs-table">
+          <thead>
+            <tr>
+              {columns.map((col) => (
+                <th key={col} scope="col">
+                  {col}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r}>
+                {row.map((cell, c) => {
+                  const { text, tone } = isTableCell(cell) ? cell : { text: cell, tone: undefined };
+                  const resolved = tone ?? (c === 0 ? "default" : "muted");
+                  return (
+                    <td key={c} className={`cs-tone-${resolved}`}>
+                      {text}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {caption && <div className="cs-caption-mono"># {caption}</div>}
+    </>
   );
 }
 
 export interface FlowPanel {
   title: string;
   tone: "good" | "bad";
-  /** Chain of steps drawn with arrows. */
-  flow: string[];
-  /** Index of the step drawn in the panel's tone; defaults to the last. */
-  highlight?: number;
+  /** Optional chain of steps drawn with arrows. */
+  flow?: string[];
+  /** Index(es) of the steps drawn in the panel's tone; defaults to the last. */
+  highlight?: number | number[];
   body: ReactNode;
+}
+
+/** Chain of steps joined by arrows; highlighted steps take the tone. */
+export function FlowChain({
+  steps,
+  tone,
+  highlight,
+}: {
+  steps: string[];
+  tone: "good" | "bad";
+  /** Index(es) of the highlighted steps; defaults to the last. */
+  highlight?: number | number[];
+}) {
+  const marked = [highlight ?? steps.length - 1].flat();
+  return (
+    <div className="cs-flow">
+      {steps.map((step, i) => (
+        <span key={step} className="cs-flow-item">
+          {i > 0 && <span className="cs-flow-arrow">→</span>}
+          <span className={marked.includes(i) ? `cs-flow-step cs-flow-${tone}` : "cs-flow-step"}>{step}</span>
+        </span>
+      ))}
+    </div>
+  );
 }
 
 /** Side-by-side panels, e.g. "# before" / "# after" of a fix. */
@@ -193,17 +233,7 @@ export function FlowPanels({ panels }: { panels: FlowPanel[] }) {
       {panels.map((panel) => (
         <div key={panel.title} className="cs-panel">
           <div className={`cs-panel-title cs-tone-${panel.tone}`}># {panel.title}</div>
-          <div className="cs-flow">
-            {panel.flow.map((step, i) => {
-              const marked = i === (panel.highlight ?? panel.flow.length - 1);
-              return (
-                <span key={step} className="cs-flow-item">
-                  {i > 0 && <span className="cs-flow-arrow">→</span>}
-                  <span className={marked ? `cs-flow-step cs-flow-${panel.tone}` : "cs-flow-step"}>{step}</span>
-                </span>
-              );
-            })}
-          </div>
+          {panel.flow && <FlowChain steps={panel.flow} tone={panel.tone} highlight={panel.highlight} />}
           <p className="cs-panel-body">{panel.body}</p>
         </div>
       ))}
@@ -224,6 +254,31 @@ export function Figure({ label, caption, children }: { label: string; caption?: 
         {children}
       </div>
       {caption && <figcaption className="cs-caption">{caption}</figcaption>}
+    </figure>
+  );
+}
+
+/** Framed still image, e.g. the hero screenshot when there's no recording. */
+export function Screenshot({
+  src,
+  alt,
+  width,
+  height,
+  caption,
+}: {
+  src: string;
+  alt: string;
+  /** Intrinsic size, so the page doesn't jump while the image loads. */
+  width: number;
+  height: number;
+  caption?: string;
+}) {
+  return (
+    <figure className="cs-demo">
+      <div className="cs-demo-frame">
+        <img src={src} alt={alt} width={width} height={height} />
+      </div>
+      {caption && <figcaption className="cs-caption-mono">{caption}</figcaption>}
     </figure>
   );
 }
