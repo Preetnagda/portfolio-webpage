@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link, Navigate, useLoaderData, useParams } from "react-router";
 import SectionHeader from "../components/SectionHeader";
 import { useProfileData } from "../context/profile-context";
+import { useActiveSection } from "../hooks/useActiveSection";
 import type { CaseStudy } from "../types/case-study";
 import type { ProjectLink } from "../types/profile";
 import "../components/case-study/case-study.css";
@@ -21,6 +22,9 @@ export default function CaseStudyPage() {
   const { slug } = useParams();
   const { projects, identity } = useProfileData();
   const project = projects.find((p) => p.caseStudy === slug);
+  // Memoised so the scroll listener in useActiveSection is not re-attached every render.
+  const sectionIds = useMemo(() => study.sections.map((s) => s.id), [study]);
+  const active = useActiveSection(sectionIds);
 
   useEffect(() => {
     if (!project) return;
@@ -42,9 +46,13 @@ export default function CaseStudyPage() {
           </Link>
           <div className="nav-links">
             {study.sections.map((section) => (
-              <a key={section.id} href={`#${section.id}`} className="nav-link">
+              <Link
+                key={section.id}
+                to={`#${section.id}`}
+                className={active === section.id ? "nav-link active" : "nav-link"}
+              >
                 ./{section.id}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

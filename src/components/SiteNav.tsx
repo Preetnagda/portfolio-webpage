@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useProfileData } from "../context/profile-context";
 import { useActiveSection } from "../hooks/useActiveSection";
 
@@ -16,21 +17,21 @@ export default function SiteNav() {
   return (
     <nav className="site-nav">
       <div className="nav-inner">
-        <a href="#top" className="nav-brand">
+        <Link to="#top" className="nav-brand">
           <span className="arrow">❯</span>
           {identity.handle}
-        </a>
+        </Link>
         <div className="nav-links">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               className={
                 active === link.href.slice(1) ? "nav-link active" : "nav-link"
               }
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
       </div>
